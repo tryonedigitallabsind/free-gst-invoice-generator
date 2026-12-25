@@ -1,46 +1,10 @@
 <!doctype html>
-<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-IN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Free GST Invoice Generator | Tryone Digital Labs</title>
 <meta name="description" content="Free GST invoice generator for India. CGST, SGST, IGST, HSN/SAC, amount in words, print or save as PDF. No sign-up.">
 <meta property="og:title" content="Free GST Invoice Generator"><meta property="og:description" content="Free GST invoice generator for India. CGST, SGST, IGST, HSN/SAC, amount in words, print or save as PDF. No sign-up.">
 <link rel="icon" href="logo.png">
-<style>
-:root{--g:#5a9e3a;--g2:#8cc460;--ink:#2b2e33;--mut:#6a7078;--bg:#f5f7f4;--card:#fff;--line:#dfe4dc;--bad:#c0392b}
-@media(prefers-color-scheme:dark){:root{--ink:#eef1ec;--mut:#a3aaa0;--bg:#16181b;--card:#202327;--line:#33383d;--g:#8cc460}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header.top{background:#2b2e33;color:#fff;border-bottom:4px solid var(--g2)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-header.top .wrap{display:flex;align-items:center;gap:16px;padding:12px 16px;flex-wrap:wrap}
-header.top img{height:42px;width:auto;background:#fff;border-radius:6px;padding:3px 8px}
-header.top h1{font-size:20px;margin:0;font-weight:700}
-header.top p{margin:0;color:#c9d0c6;font-size:13px}
-main{padding:22px 0 40px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card h2{font-size:16px;margin:0 0 12px}
-label{display:block;font-size:12.5px;color:var(--mut);margin:10px 0 3px;font-weight:600}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 10px}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--g2);outline-offset:0}
-textarea{min-height:70px;resize:vertical}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-button,.btn{font:inherit;font-weight:600;border:0;border-radius:8px;padding:9px 16px;background:var(--g);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
-button.alt,.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:hover,.btn:hover{filter:brightness(1.07)}
-.out{font-variant-numeric:tabular-nums}
-.big{font-size:28px;font-weight:800;color:var(--g)}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.kv:last-child{border:0}
-.note{font-size:12.5px;color:var(--mut)}
-.err{color:var(--bad);font-size:13px;min-height:18px}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--g);width:0;transition:width .25s}
-footer.ft{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--mut);font-size:13px}
-footer.ft a{color:var(--g);font-weight:600}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media print{header.top,footer.ft,.noprint{display:none!important}body{background:#fff;color:#000}}
-</style></head><body>
+<link rel="stylesheet" href="style.css"></head><body>
 <header class="top"><div class="wrap"><a href="https://www.tryonedigitallabsind.com" target="_blank" rel="noopener"><img src="logo.png" alt="Tryone Digital Labs"></a><div><h1>Free GST Invoice Generator</h1><p>Make a GST tax invoice in a minute and print it or save it as PDF. CGST, SGST and IGST are worked out for you.</p></div></div></header>
 <main><div class="wrap">
 
@@ -66,6 +30,8 @@ footer.ft a{color:var(--g);font-weight:600}
   <label>Notes / bank or UPI details</label><textarea id="notes" placeholder="Bank A/c, IFSC, UPI ID"></textarea>
   <label>Terms</label><textarea id="terms">Goods once sold will not be taken back. Subject to local jurisdiction.</textarea>
   <div class="acts"><button id="printBtn" type="button">Print / Save as PDF</button><button class="alt" id="resetBtn" type="button">Clear saved details</button></div>
+  <div class="acts"><button class="alt" id="saveBtn" type="button">Save invoice file</button><label class="btn alt" style="margin:0">Open invoice file<input id="openFile" type="file" accept=".json,application/json" hidden></label><button class="alt" id="csvBtn" type="button">Export CSV</button></div>
+  <div class="err" id="gstWarn" role="status"></div><div class="err" id="fileErr" role="alert"></div>
   <p class="note">Tip: in the print window choose "Save as PDF". Your seller details are remembered on this device only.</p>
  </div>
 </div>
@@ -86,47 +52,4 @@ footer.ft a{color:var(--g);font-weight:600}
 
 </div></main>
 <footer class="ft"><div class="wrap">Free and open source (MIT). Made by <a href="https://www.tryonedigitallabsind.com" target="_blank" rel="noopener">Tryone Digital Labs</a>, Siliguri: digital marketing, websites and business software. If this saved you time, please <a href="https://github.com/tryonedigitallabsind/free-gst-invoice-generator" target="_blank" rel="noopener">star the repo on GitHub</a>. Your data stays in your browser; nothing is uploaded.</div></footer>
-<script>
-var STATES=[["01","Jammu and Kashmir"],["02","Himachal Pradesh"],["03","Punjab"],["04","Chandigarh"],["05","Uttarakhand"],["06","Haryana"],["07","Delhi"],["08","Rajasthan"],["09","Uttar Pradesh"],["10","Bihar"],["11","Sikkim"],["12","Arunachal Pradesh"],["13","Nagaland"],["14","Manipur"],["15","Mizoram"],["16","Tripura"],["17","Meghalaya"],["18","Assam"],["19","West Bengal"],["20","Jharkhand"],["21","Odisha"],["22","Chhattisgarh"],["23","Madhya Pradesh"],["24","Gujarat"],["26","Dadra and Nagar Haveli and Daman and Diu"],["27","Maharashtra"],["29","Karnataka"],["30","Goa"],["31","Lakshadweep"],["32","Kerala"],["33","Tamil Nadu"],["34","Puducherry"],["35","Andaman and Nicobar Islands"],["36","Telangana"],["37","Andhra Pradesh"],["38","Ladakh"]];
-var $=function(i){return document.getElementById(i)};
-function opts(sel,def){sel.innerHTML=STATES.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===def?' selected':'')+'>'+s[1]+' ('+s[0]+')</option>'}).join('')}
-opts($('sState'),'19');opts($('bState'),'19');
-$('invDate').value=new Date().toISOString().slice(0,10);
-var items=[{d:'',h:'',q:1,r:0,g:18}];
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function inr(n){return n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function words(n){n=Math.round(n);if(n===0)return 'Zero';var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}
-function three(x){var s='';if(x>=100){s=a[Math.floor(x/100)]+' Hundred';x%=100;if(x)s+=' '}return s+(x?two(x):'')}
-var out='',cr=Math.floor(n/10000000);n%=10000000;var lk=Math.floor(n/100000);n%=100000;var th=Math.floor(n/1000);n%=1000;
-if(cr)out+=three(cr)+' Crore ';if(lk)out+=two(lk)+' Lakh ';if(th)out+=two(th)+' Thousand ';if(n)out+=three(n);return out.trim()}
-function drawItems(){var h='';items.forEach(function(it,i){h+='<div class="card" style="margin-top:10px;padding:10px"><label>Item / service</label><input data-i="'+i+'" data-k="d" value="'+esc(it.d)+'"><div class="row"><div><label>HSN / SAC</label><input data-i="'+i+'" data-k="h" value="'+esc(it.h)+'"></div><div><label>Qty</label><input type="number" min="0" step="any" data-i="'+i+'" data-k="q" value="'+it.q+'"></div><div><label>Rate (Rs, before GST)</label><input type="number" min="0" step="any" data-i="'+i+'" data-k="r" value="'+it.r+'"></div><div><label>GST %</label><select data-i="'+i+'" data-k="g">'+[0,0.25,3,5,12,18,28].map(function(g){return '<option'+(g==it.g?' selected':'')+'>'+g+'</option>'}).join('')+'</select></div></div>'+(items.length>1?'<div class="acts"><button class="alt" type="button" data-del="'+i+'">Remove item</button></div>':'')+'</div>'});$('items').innerHTML=h}
-$('items').addEventListener('input',function(e){var i=e.target.dataset.i,k=e.target.dataset.k;if(i==null)return;items[i][k]=(k==='d'||k==='h')?e.target.value:parseFloat(e.target.value)||0;render()});
-$('items').addEventListener('change',function(e){var i=e.target.dataset.i,k=e.target.dataset.k;if(i==null)return;items[i][k]=(k==='d'||k==='h')?e.target.value:parseFloat(e.target.value)||0;render()});
-$('items').addEventListener('click',function(e){var d=e.target.dataset.del;if(d!=null){items.splice(+d,1);drawItems();render()}});
-$('addItem').onclick=function(){items.push({d:'',h:'',q:1,r:0,g:18});drawItems();render()};
-function render(){
- var intra=$('sState').value===$('bState').value,sub=0,tax=0,rows='<tr style="background:var(--bg)"><th align="left" style="padding:6px">#</th><th align="left" style="padding:6px">Item</th><th style="padding:6px">HSN/SAC</th><th align="right" style="padding:6px">Qty</th><th align="right" style="padding:6px">Rate</th><th align="right" style="padding:6px">GST%</th><th align="right" style="padding:6px">Amount</th></tr>';
- items.forEach(function(it,i){var a=it.q*it.r,t=a*it.g/100;sub+=a;tax+=t;rows+='<tr style="border-bottom:1px solid var(--line)"><td style="padding:6px">'+(i+1)+'</td><td style="padding:6px">'+esc(it.d)+'</td><td align="center" style="padding:6px">'+esc(it.h)+'</td><td align="right" style="padding:6px">'+it.q+'</td><td align="right" style="padding:6px">'+inr(it.r)+'</td><td align="right" style="padding:6px">'+it.g+'</td><td align="right" style="padding:6px">'+inr(a)+'</td></tr>'});
- $('pTable').innerHTML=rows;
- var total=sub+tax,t='<div class="kv"><span>Taxable value</span><span>Rs '+inr(sub)+'</span></div>';
- if(intra)t+='<div class="kv"><span>CGST</span><span>Rs '+inr(tax/2)+'</span></div><div class="kv"><span>SGST</span><span>Rs '+inr(tax/2)+'</span></div>';else t+='<div class="kv"><span>IGST</span><span>Rs '+inr(tax)+'</span></div>';
- var rt=Math.round(total),ro=rt-total;
- if(Math.abs(ro)>0.004)t+='<div class="kv"><span>Round off</span><span>Rs '+inr(ro)+'</span></div>';
- t+='<div class="kv" style="font-weight:800;font-size:16px"><span>Total</span><span>Rs '+inr(rt)+'</span></div>';
- $('pTotals').innerHTML=t;$('pWords').textContent='Indian Rupees '+words(rt)+' only';
- $('pSName').textContent=$('sName').value||'Your business name';$('pSAddr').textContent=$('sAddr').value;
- $('pSMeta').textContent=[($('sGst').value?'GSTIN: '+$('sGst').value.toUpperCase():''),$('sPhone').value,$('sMail').value].filter(Boolean).join(' | ');
- $('pNo').textContent='Invoice no: '+$('invNo').value;$('pDate').textContent='Date: '+$('invDate').value.split('-').reverse().join('/');
- $('pBName').textContent=$('bName').value||'Customer name';$('pBAddr').textContent=$('bAddr').value;
- $('pBMeta').textContent=$('bGst').value?'GSTIN: '+$('bGst').value.toUpperCase():'';
- var bs=STATES.filter(function(s){return s[0]===$('bState').value})[0];$('pSupply').textContent='Place of supply: '+bs[1]+' ('+bs[0]+')'+(intra?' | Intra-state: CGST + SGST':' | Inter-state: IGST');
- $('pNotes').textContent=$('notes').value;$('pTerms').textContent=$('terms').value;
- try{localStorage.setItem('gstinv',JSON.stringify({n:$('sName').value,g:$('sGst').value,s:$('sState').value,a:$('sAddr').value,p:$('sPhone').value,m:$('sMail').value,nt:$('notes').value,tm:$('terms').value}))}catch(e){}
-}
-try{var sv=JSON.parse(localStorage.getItem('gstinv')||'null');if(sv){$('sName').value=sv.n||'';$('sGst').value=sv.g||'';$('sState').value=sv.s||'19';$('bState').value=sv.s||'19';$('sAddr').value=sv.a||'';$('sPhone').value=sv.p||'';$('sMail').value=sv.m||'';$('notes').value=sv.nt||'';if(sv.tm)$('terms').value=sv.tm}}catch(e){}
-['sName','sGst','sState','sAddr','sPhone','sMail','bName','bGst','bState','bAddr','invNo','invDate','notes','terms'].forEach(function(i){$(i).addEventListener('input',render);$(i).addEventListener('change',render)});
-$('printBtn').onclick=function(){window.print()};
-$('resetBtn').onclick=function(){try{localStorage.removeItem('gstinv')}catch(e){}location.reload()};
-drawItems();render();
-</script></body></html>
+<script src="core.js"></script><script src="app.js"></script></body></html>
